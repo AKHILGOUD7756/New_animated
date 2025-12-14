@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Quotes with Images</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    .hero-text {
+      text-align: center;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #111;
+      letter-spacing: -0.5px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .hero-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-text img {
+      height: 75px;
+      vertical-align: middle;
+      border-radius: 25px;
+      margin: 0 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-text img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text {
+        font-size: 2.2rem;
+      }
+      .hero-text img {
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-text" id="hero-text">
+    Design <img src="https://picsum.photos/160/75?random=1" alt="Image 1" loading="lazy"> speaks louder than <img src="https://picsum.photos/160/75?random=2" alt="Image 2" loading="lazy"> words.
+  </div>
+
+  <script>
+    const quotes = [
+      {
+        textParts: ['Design ', ' speaks louder than ', ' words.'],
+        images: [
+          'https://picsum.photos/160/75?random=1',
+          'https://picsum.photos/160/75?random=2'
+        ]
+      },
+      {
+        textParts: ['Logic builds, ', ' creates innovation.'],
+        images: [
+          'https://picsum.photos/160/75?random=3',
+          'https://picsum.photos/160/75?random=4',
+          'https://picsum.photos/160/75?random=5'
+        ]
+      },
+      {
+        textParts: ['Engagement ', ' brands, not ads.'],
+        images: [
+          'https://picsum.photos/160/75?random=6',
+          'https://picsum.photos/160/75?random=7'
+        ]
+      },
+      {
+        textParts: ['Develop dreams ', ' working reality.'],
+        images: [
+          'https://picsum.photos/160/75?random=8',
+          'https://picsum.photos/160/75?random=9',
+          'https://picsum.photos/160/75?random=10'
+        ]
+      },
+      {
+        textParts: ['Quality ', ' never by accident.'],
+        images: [
+          'https://picsum.photos/160/75?random=11',
+          'https://picsum.photos/160/75?random=12'
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    const heroText = document.getElementById('hero-text');
+
+    // Preload all images for fast load
+    quotes.forEach(q => q.images.forEach(src => new Image().src = src));
+
+    function changeQuote() {
+      // Hide first for fade-out
+      heroText.classList.remove('show');
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % quotes.length;
+        const quote = quotes[currentIndex];
+
+        // Build HTML with textParts and images inline
+        let html = '';
+        for (let i = 0; i < quote.textParts.length; i++) {
+          html += quote.textParts[i];
+          if (quote.images[i]) {
+            html += `<img src="${quote.images[i]}" alt="Image" loading="lazy">`;
+          }
+        }
+
+        heroText.innerHTML = html;
+
+        // Show with fade-in + slide-up
+        setTimeout(() => heroText.classList.add('show'), 50);
+      }, 800); // fade-out duration
+    }
+
+    setInterval(changeQuote, 5000); // change every 5 seconds
+
+    // Initial animation
+    window.addEventListener('load', () => {
+      heroText.classList.add('show');
+    });
+  </script>
+
+</body>
+</html>
